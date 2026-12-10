@@ -183,13 +183,13 @@ try{
   cloudToken=localStorage.getItem(tokenStore)||'';
   if(cloudToken){let m=JSON.parse(localStorage.getItem(cloudStore)||'null');cloudMeta=m&&m.working&&m.base?m:{base:blank(),rev:0,working:cloneSync(state),pending:null,initialized:false};state=Object.assign(blank(),cloudMeta.working);}
 }catch(e){cloudText='Cloud setup unavailable';cloudError=true;}
-function cloudStatus(t,error=false){cloudText=t;cloudError=error;for(const el of document.querySelectorAll('[data-cloud-status]')){el.textContent=t;el.dataset.error=error?'1':'0';el.title=cloudToken?'Tap to sync now':'Local progress only — open your private setup link to enable cloud sync';}}
+function cloudStatus(t,error=false){cloudText=t;cloudError=error;for(const el of document.querySelectorAll('[data-cloud-status]')){el.textContent=t;el.dataset.error=error?'1':'0';el.title=cloudToken?'Tap to sync now':'Tap to connect this installation using your private setup link';}}
 function cloudPersist(){if(!cloudMeta)return;cloudMeta.working=cloneSync(state);localStorage.setItem(cloudStore,JSON.stringify(cloudMeta));}
 // Save cloud metadata and working state together before using the network.
 const localSaveOnly=save;
 save=function(){if(cloudToken&&cloudMeta){try{cloudPersist();cloudStatus('Saving…');cloudSchedule(900);}catch(e){cloudStatus('Storage full — export backup',true);}}localSaveOnly();};
 function cloudSchedule(ms=900){if(!cloudToken||!cloudMeta)return;clearTimeout(cloudTimer);cloudTimer=setTimeout(cloudSync,ms);}
-async function cloudRPC(args){const controller=new AbortController();const timer=setTimeout(()=>controller.abort(),15000);try{const res=await fetch(cloudURL,{method:'POST',headers:{apikey:cloudKey,'Content-Type':'application/json'},body:JSON.stringify({p_token:cloudToken,...args}),cache:'no-store',signal:controller.signal});if(!res.ok)throw Error(res.status===401||res.status===403?'Access denied — check private link':res.status===404?'Cloud setup not installed':'Server unavailable ('+res.status+')');const value=await res.json();if(!value||!Number.isSafeInteger(value.revision))throw Error('Invalid cloud response');return value;}finally{clearTimeout(timer)}}
+async function cloudRPC(args,token=cloudToken){const controller=new AbortController();const timer=setTimeout(()=>controller.abort(),15000);try{const res=await fetch(cloudURL,{method:'POST',headers:{apikey:cloudKey,'Content-Type':'application/json'},body:JSON.stringify({p_token:token,...args}),cache:'no-store',signal:controller.signal});if(!res.ok)throw Error(res.status===401||res.status===403?'Access denied — check private link':res.status===404?'Cloud setup not installed':'Server unavailable ('+res.status+')');const value=await res.json();if(!value||!Number.isSafeInteger(value.revision))throw Error('Invalid cloud response');return value;}finally{clearTimeout(timer)}}
 function cloudApply(s){const changed=!syncEq(state,s);state=Object.assign(blank(),s);cloudPersist();localSaveOnly();if(changed&&!session&&['home','progress'].includes(page)&&!document.querySelector('#topicNote')&&!document.activeElement?.matches('input,textarea,select,[contenteditable]')){try{render()}catch(e){console.error(e)}}}
 async function cloudSync(){
   if(!cloudToken||!cloudMeta)return;if(cloudBusy){cloudAgain=true;return;}if(navigator.onLine===false){cloudStatus('Offline · saved on device',true);return;}
@@ -221,7 +221,34 @@ async function cloudSync(){
     cloudStatus('Saved on device · retrying',true);cloudSchedule(1500);
   }catch(e){cloudStatus(navigator.onLine===false?'Offline · saved on device':e.message+' · local save',true);cloudSchedule(20000);}finally{cloudBusy=false;if(cloudAgain){cloudAgain=false;cloudSchedule(500);}}
 }
-function cloudBadge(){return `<button class="pill cloud-pill" data-cloud-status data-error="${cloudError?'1':'0'}" onclick="cloudSync()" type="button" title="Cloud synchronisation">${esc(cloudText)}</button>`;}
+// Home Screen apps have their own local storage. Pair directly inside the app.
+let cloudPairing=false;
+function cloudSetupToken(value){
+  const text=String(value||'').trim();
+  if(/^[0-9a-f]{64}$/.test(text))return text;
+  try{const u=new URL(text);if(u.protocol!=='https:'||u.hostname!=='lifetracker.studio'||u.pathname!=='/NoonEnglish.html')return '';const t=new URLSearchParams(u.hash.slice(1)).get('noon-sync');return /^[0-9a-f]{64}$/.test(t||'')?t:'';}catch{return '';}
+}
+async function cloudConnect(){
+  if(cloudPairing||cloudBusy)return;
+  if(cloudToken){cloudSync();return;}
+  const value=window.prompt('Connect this device to Noon English. Paste the private setup link from Supabase. Existing progress will be kept.');
+  if(value===null)return;
+  const token=cloudSetupToken(value);
+  if(!token){toast('Invalid setup link. Copy the complete private link from Supabase.');return;}
+  if(navigator.onLine===false){toast('Connect to the internet and try again.');return;}
+  cloudPairing=true;cloudStatus('Connecting…');
+  try{
+    // Verify the credential using a read-only request before storing it.
+    const reply=await cloudRPC({},token);if(reply.status!=='ok')throw Error('Unexpected setup response');
+    const next={base:blank(),rev:reply.revision,working:cloneSync(state),pending:null,initialized:false};
+    // Do not reset or overwrite the existing lesson progress during pairing.
+    localStorage.setItem(cloudStore,JSON.stringify(next));
+    try{localStorage.setItem(tokenStore,token)}catch(e){localStorage.removeItem(cloudStore);throw e;}
+    cloudToken=token;cloudMeta=next;cloudStatus('Connecting…');cloudSchedule(0);
+  }catch(e){cloudStatus('Local only',true);toast('Could not connect: '+e.message+'. Tap Local only to try again.');}
+  finally{cloudPairing=false;}
+}
+function cloudBadge(){return `<button class="pill cloud-pill" data-cloud-status data-error="${cloudError?'1':'0'}" onclick="cloudConnect()" type="button" title="${cloudToken?'Tap to sync now':'Tap to connect this device'}">${esc(cloudText)}</button>`;}
 // Avoid replacing an entire shared record with a local backup or reset by accident.
 const oldResetCloud=resetState,oldImportCloud=importState;
 resetState=function(){if(cloudToken){toast('Cloud is connected. Export a backup and ask the administrator to reset shared progress.');return;}return oldResetCloud();};
