@@ -1190,12 +1190,17 @@ body.dark {
 
 
 
-/* Keep the whole footer group centered */
 .site-footer .wrap {
-  justify-content: center !important;
-  gap: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 64px;
+  font-size: 13.5px;
+  color: var(--ink-soft);
 }
 
-.site-footer .wrap > .footer-links {
-  margin-left: 0 !important;
+.footer-links {
+  display: flex;
+  align-items: center;
+  gap: 20px;
 }
