@@ -1187,3 +1187,15 @@ body.dark {
     align-items: center;
   }
 }
+
+
+
+/* Keep the whole footer group centered */
+.site-footer .wrap {
+  justify-content: center !important;
+  gap: 24px;
+}
+
+.site-footer .wrap > .footer-links {
+  margin-left: 0 !important;
+}
