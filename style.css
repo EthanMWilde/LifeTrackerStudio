@@ -1077,3 +1077,95 @@ body.dark {
 .screenshot-card[hidden] {
   display: none;
 }
+
+
+
+/* Shared social icon setup */
+.social-icon-sprite {
+  position: absolute;
+  width: 0;
+  height: 0;
+  overflow: hidden;
+}
+
+.social-links {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.app-social-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: nowrap;
+  gap: 10px;
+  margin-top: 2px;
+}
+
+.app-social-row .social-label {
+  color: var(--ink-soft);
+  font-size: 16px;
+  line-height: 1.2;
+  font-weight: 600;
+}
+
+.footer-socials {
+  margin-left: 4px;
+}
+
+.social-links a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.social-links a:hover,
+.social-links a:focus-visible {
+  color: var(--ink);
+  border-color: var(--ink);
+}
+
+.social-links svg {
+  display: block;
+  width: 18px;
+  height: 18px;
+  flex: 0 0 18px;
+}
+
+/* TikTok's solid mark looks larger than the outline and letter icons. */
+.social-links a[href*="tiktok.com"] svg {
+  width: 14px !important;
+  height: 14px !important;
+  flex-basis: 14px;
+}
+
+.site-footer .social-links a {
+  color: var(--ink);
+  border: 0;
+}
+
+@media (max-width: 600px) {
+  .app-social-row {
+    flex-wrap: wrap;
+  }
+
+  .site-footer .wrap {
+    height: auto;
+    min-height: 64px;
+    padding: 14px 0;
+    flex-wrap: wrap;
+    gap: 12px 18px;
+  }
+
+  .footer-links {
+    gap: 14px;
+    flex-wrap: wrap;
+    align-items: center;
+  }
+}
