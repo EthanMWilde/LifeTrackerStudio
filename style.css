@@ -1190,6 +1190,7 @@ body.dark {
 
 
 
+/* Footer layout */
 .site-footer .wrap {
   display: flex;
   align-items: center;
@@ -1203,4 +1204,23 @@ body.dark {
   display: flex;
   align-items: center;
   gap: 20px;
+}
+
+@media (max-width: 600px) {
+  .site-footer .wrap {
+    height: auto;
+    min-height: 64px;
+    padding: 14px 0;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px 18px;
+  }
+
+  .footer-links {
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 14px;
+  }
 }
