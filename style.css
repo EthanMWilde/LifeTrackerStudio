@@ -208,8 +208,7 @@ body.dark .nav-dropdown-menu a:focus-visible {
   font-weight: 600;
 }
 
-/* ---------- Footer ---------- */
-
+/* Footer */
 .site-footer {
   border-top: 1px solid var(--line);
   margin-top: 96px;
@@ -218,15 +217,16 @@ body.dark .nav-dropdown-menu a:focus-visible {
 .site-footer .wrap {
   display: flex;
   align-items: center;
-  justify-content: space-between;
+  justify-content: center;
+  gap: 24px;
   height: 64px;
   font-size: 13.5px;
   color: var(--ink-soft);
 }
 
 .site-footer a {
-  text-decoration: none;
   color: var(--ink-soft);
+  text-decoration: none;
 }
 
 .site-footer a:hover {
@@ -235,7 +235,25 @@ body.dark .nav-dropdown-menu a:focus-visible {
 
 .footer-links {
   display: flex;
+  align-items: center;
   gap: 20px;
+}
+
+@media (max-width: 600px) {
+  .site-footer .wrap {
+    height: auto;
+    min-height: 64px;
+    padding: 14px 0;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px 18px;
+  }
+
+  .footer-links {
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 14px;
+  }
 }
 
 /* ---------- Hero ---------- */
