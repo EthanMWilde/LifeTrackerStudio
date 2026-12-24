@@ -3,14 +3,14 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>BookTracker — Your Library. Your Goals. Your Next Read.</title>
-<meta name="description" content="Organise your library, log your progress, and save your next reads.">
+<title>WeightTracker — Hit your Target Weight</title>
+<meta name="description" content="WeightTracker makes it simple to track your weight, set goals, see statistics, and more — with Apple Watch, widgets, and Health app sync.">
 <link rel="stylesheet" href="style.css">
-<style>:root { --accent: var(--bt); --tint: var(--bt-tint); }</style>
+<style>:root { --accent: var(--mt); --tint: var(--mt-tint); }</style>
 </head>
 <body>
 
-<svg class="social-icon-sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+  <svg class="social-icon-sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
   <symbol id="social-facebook" viewBox="0 0 24 24">
     <path fill="currentColor" d="M15.15 21v-8h2.68l.4-3h-3.08V8.09c0-.87.24-1.46 1.5-1.46h1.6V3.95c-.28-.04-1.25-.12-2.38-.12-2.36 0-3.98 1.44-3.98 4.09V10H9.21v3h2.68v8h3.26Z"/>
   </symbol>
@@ -24,7 +24,6 @@
   </symbol>
 </svg>
 
-  
 <header class="site-header">
   <div class="wrap">
     <a href="index.html" class="brand">LifeTracker<span> Studio</span></a>
@@ -39,7 +38,7 @@
         </button>
         <div class="nav-dropdown-menu">
           <div class="nav-group">
-            <button type="button" class="nav-group-toggle" aria-expanded="false" aria-controls="nav-group-health">
+            <button type="button" class="nav-group-toggle active" aria-expanded="false" aria-controls="nav-group-health">
               Health &amp; Fitness
               <svg width="6" height="10" viewBox="0 0 6 10" fill="none" aria-hidden="true"><path d="M1 1L5 5L1 9" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
             </button>
@@ -48,7 +47,7 @@
                 <img src="images/VTAppIcon.png" alt="">VitaminTracker</a>
               <a href="watertracker.html" style="--accent: var(--wt); --tint: var(--wt-tint);">
                 <img src="images/WTAppIcon.png" alt="">WaterTracker</a>
-              <a href="weighttracker.html" style="--accent: var(--mt); --tint: var(--mt-tint);">
+              <a href="weighttracker.html" class="active" style="--accent: var(--mt); --tint: var(--mt-tint);">
                 <img src="images/MTAppIcon.png" alt="">WeightTracker</a>
               <a href="fitnesstracker.html" style="--accent: var(--ft); --tint: var(--ft-tint);">
                 <img src="images/FTAppIcon.png" alt="">FitnessTracker</a>
@@ -57,7 +56,7 @@
             </div>
           </div>
           <div class="nav-group">
-            <button type="button" class="nav-group-toggle active" aria-expanded="false" aria-controls="nav-group-lifestyle">
+            <button type="button" class="nav-group-toggle" aria-expanded="false" aria-controls="nav-group-lifestyle">
               Lifestyle
               <svg width="6" height="10" viewBox="0 0 6 10" fill="none" aria-hidden="true"><path d="M1 1L5 5L1 9" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
             </button>
@@ -66,7 +65,7 @@
                 <img src="images/HTAppIcon.png" alt="">HabitTracker</a>
               <a href="dreamtracker.html" style="--accent: var(--dt); --tint: var(--dt-tint);">
                 <img src="images/DTAppIcon.png" alt="">DreamTracker</a>
-              <a href="booktracker.html" class="active" style="--accent: var(--bt); --tint: var(--bt-tint);">
+              <a href="booktracker.html" style="--accent: var(--bt); --tint: var(--bt-tint);">
                 <img src="images/BTAppIcon.png" alt="">BookTracker</a>
             </div>
           </div>
@@ -86,46 +85,56 @@
       <a href="contact.html">Contact</a>
       <button class="theme-toggle" onclick="toggleTheme()" aria-label="Toggle dark mode">
         <svg id="theme-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-          <circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>
+          <circle cx="12" cy="12" r="5"/>
+          <line x1="12" y1="1" x2="12" y2="3"/>
+          <line x1="12" y1="21" x2="12" y2="23"/>
+          <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/>
+          <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/>
+          <line x1="1" y1="12" x2="3" y2="12"/>
+          <line x1="21" y1="12" x2="23" y2="12"/>
+          <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/>
+          <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>
         </svg>
       </button>
     </nav>
-    <button class="nav-toggle" onclick="toggleMobileNav()" aria-label="Toggle menu"><span></span><span></span><span></span></button>
+    <button class="nav-toggle" onclick="toggleMobileNav()" aria-label="Toggle menu">
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
   </div>
 </header>
 
 <main>
   <section class="app-header">
-  <div class="wrap">
-    <div class="eyebrow">BookTracker</div>
-    <div class="icon-row">
-      <img src="images/BTAppIcon.png" alt="BookTracker" class="app-icon-big">
-      <h1>Your library. Your goals. Your next read.</h1>
-    </div>
-    <p class="tagline">Organise your library, log your progress, and save your next reads, all in one place.</p>
+    <div class="wrap">
+      <div class="eyebrow">WeightTracker</div>
+      <div class="icon-row">
+        <img src="images/MTAppIcon.png" alt="WeightTracker" class="app-icon-big">
+        <h1>Set your goal. Hit your target weight.</h1>
+      </div>
+      <p class="tagline">WeightTracker makes it easy to not only track your weight, but also to set goals, see statistics, and understand your progress over time — with Apple Watch, widgets, and full Health app sync.</p>
+<div class="app-cta-group">
+  <a href="https://apps.apple.com/app/id6789826994" class="store-button">
+    Download from the App Store today
+  </a>
 
-    <div class="app-cta-group">
-      <a href="https://apps.apple.com/app/id6816130678" class="store-button">
-        Download from the App Store today
-      </a>
-
-      <div class="platform-row" aria-label="Available on iOS, iPad, and Mac">
-  <span class="platform-label">Available on:</span>
-  <span class="platform-pill">iOS</span>
-  <span class="platform-pill">iPad</span>
-  <span class="platform-pill">Mac</span>
-</div>
-     <div class="app-social-row" role="group" aria-label="BookTracker social media">
-  <span class="social-label">Follow BookTracker:</span>
+  <div class="platform-row" aria-label="Available on iOS and Apple Watch">
+    <span class="platform-label">Available on:</span>
+    <span class="platform-pill">iOS</span>
+    <span class="platform-pill">Apple Watch</span>
+  </div>
+  <div class="app-social-row" role="group" aria-label="WeightTracker social media">
+  <span class="social-label">Follow WeightTracker:</span>
   <div class="social-links">
-    <a href="https://www.instagram.com/booktracker.lifetracker" aria-label="BookTracker on Instagram" target="_blank" rel="noopener noreferrer"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><use href="#social-instagram"></use></svg></a>
-    <a href="https://www.facebook.com/BookTracker.LifeTracker" aria-label="BookTracker on Facebook" target="_blank" rel="noopener noreferrer"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><use href="#social-facebook"></use></svg></a>
+    <a href="https://www.instagram.com/weighttracker.lifetracker" aria-label="WeightTracker on Instagram" target="_blank" rel="noopener noreferrer"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><use href="#social-instagram"></use></svg></a>
+    <a href="https://www.facebook.com/WeightTracker.LifeTracker" aria-label="WeightTracker on Facebook" target="_blank" rel="noopener noreferrer"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><use href="#social-facebook"></use></svg></a>
     <a href="https://www.tiktok.com/@lifetracker.studio" aria-label="LifeTracker Studio on TikTok" target="_blank" rel="noopener noreferrer"><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><use href="#social-tiktok"></use></svg></a>
   </div>
 </div>
+</div>
     </div>
-  </div>
-</section>
+  </section>
 
   <section class="section">
   <div class="wrap">
@@ -133,83 +142,20 @@
       <h2>Screenshots</h2>
       <div class="screenshot-picker" role="group" aria-label="Choose screenshot platform">
         <button type="button" data-platform="ios" aria-pressed="true">iOS</button>
-        <button type="button" data-platform="ipad" aria-pressed="false">iPad</button>
-        <button type="button" data-platform="mac" aria-pressed="false">Mac</button>
+        <button type="button" data-platform="watch" aria-pressed="false">Apple Watch</button>
       </div>
     </div>
 
-    <div class="screenshot-row" data-platform="ios">
-      <figure class="screenshot-card" data-screenshot-index="1"
-        data-ios-caption="Home Screen on iPhone"
-        data-ipad-caption="Home Screen on iPad"
-        data-mac-caption="Home Screen on Mac">
-        <img src="images/BT1.jpeg" alt="Home Screen on iPhone" class="screenshot">
-      </figure>
-
-      <figure class="screenshot-card" data-screenshot-index="2"
-        data-ios-caption="Set your target on iPhone"
-        data-ipad-caption="Set your target on iPad"
-        data-mac-caption="Set your target on Mac">
-        <img src="images/BT2.jpeg" alt="Set your target on iPhone" class="screenshot">
-      </figure>
-
-     
-
-      <figure class="screenshot-card" data-screenshot-index="3"
-        data-ios-caption="Log your books with ease on iPhone"
-        data-ipad-caption="Log your books with ease on iPad"
-        data-mac-caption="Log your books with ease on Mac">
-        <img src="images/BT3.jpeg" alt="Log your books with ease on iPhone" class="screenshot">
-      </figure>
-
-      <figure class="screenshot-card" data-screenshot-index="4"
-        data-ios-caption="Organise collections on iPhone"
-        data-ipad-caption="Organise collections on iPad"
-        data-mac-caption="Organise collections on Mac">
-        <img src="images/BT4.jpeg" alt="Organise collections on iPhone" class="screenshot">
-      </figure>
-
-      <figure class="screenshot-card" data-screenshot-index="5"
-        data-ios-caption="See book information on iPhone"
-        data-ipad-caption="See book information on iPad"
-        data-mac-caption="See book information on Mac">
-        <img src="images/BT5.jpeg" alt="See book information on iPhone" class="screenshot">
-      </figure>
-
-      <figure class="screenshot-card" data-screenshot-index="6"
-        data-ios-caption="See author information on iPhone"
-        data-ipad-caption="See author information on iPad"
-        data-mac-caption="See author information on Mac">
-        <img src="images/BT6.jpeg" alt="See author information on iPhone" class="screenshot">
-      </figure>
-
-      <figure class="screenshot-card" data-screenshot-index="7"
-        data-ios-caption="See reading history on iPhone"
-        data-ipad-caption="See reading history on iPad"
-        data-mac-caption="See reading history on Mac">
-        <img src="images/BT7.jpeg" alt="See reading history on iPhone" class="screenshot">
-      </figure>
-
-      <figure class="screenshot-card" data-screenshot-index="8"
-        data-ios-caption="See statistics on iPhone"
-        data-ipad-caption="See statistics on iPad"
-        data-mac-caption="See statistics on Mac">
-        <img src="images/BT8.jpeg" alt="See statistics on iPhone" class="screenshot">
-      </figure>
-
-      <figure class="screenshot-card" data-screenshot-index="9"
-        data-ios-caption="Keep devices in sync on iPhone"
-        data-ipad-caption="Keep devices in sync on iPad"
-        data-mac-caption="Keep devices in sync on Mac">
-        <img src="images/BT9.jpeg" alt="Keep devices in sync on iPhone" class="screenshot">
-      </figure>
-
-       <figure class="screenshot-card" data-screenshot-index="10"
-        data-ios-caption="Widgets, Control Centre, and Shortcuts on iPhone"
-        data-ipad-caption="Widgets, Control Centre, and Shortcuts on iPad"
-        data-mac-caption="Widgets, Control Centre, and Shortcuts on Mac">
-        <img src="images/BT10.jpeg" alt="Widgets, Control Centre, and Shortcuts on iPhone" class="screenshot">
-      </figure>
+    <div class="screenshot-row" data-platform="ios"
+  data-ios-prefix="MT" data-ios-extension="jpeg" data-ios-count="7"
+  data-watch-prefix="MTWatch" data-watch-extension="png" data-watch-count="3">
+      <figure class="screenshot-card" data-screenshot-index="1" data-ios-caption="Home Screen" data-watch-caption="Home Screen on Apple Watch"><img src="images/MT1.jpeg" alt="Home Screen" class="screenshot"></figure>
+      <figure class="screenshot-card" data-screenshot-index="2" data-ios-caption="Set your goal" data-watch-caption="Set your goal on Apple Watch"><img src="images/MT2.jpeg" alt="Set your goal" class="screenshot"></figure>
+      <figure class="screenshot-card" data-screenshot-index="3" data-ios-caption="Start tracking" data-watch-caption="Start tracking on Apple Watch"><img src="images/MT3.jpeg" alt="Start tracking" class="screenshot"></figure>
+      <figure class="screenshot-card" data-screenshot-index="4" data-ios-caption="See your weight over time" data-watch-caption="See your weight over time on Apple Watch"><img src="images/MT4.jpeg" alt="See your weight over time" class="screenshot"></figure>
+      <figure class="screenshot-card" data-screenshot-index="5" data-ios-caption="Use Pro to see trends" data-watch-caption="See trends on Apple Watch"><img src="images/MT5.jpeg" alt="Use Pro to see trends" class="screenshot"></figure>
+      <figure class="screenshot-card" data-screenshot-index="6" data-ios-caption="Export to CSV or PDF" data-watch-caption="Export to CSV or PDF on Apple Watch"><img src="images/MT6.jpeg" alt="Export to CSV or PDF" class="screenshot"></figure>
+      <figure class="screenshot-card" data-screenshot-index="7" data-ios-caption="Widget, Control Centre, and Shortcuts support" data-watch-caption="Widget, Control Centre, and Shortcuts support on Apple Watch"><img src="images/MT7.jpeg" alt="Widget, Control Centre, and Shortcuts support" class="screenshot"></figure>
     </div>
   </div>
 </section>
@@ -219,44 +165,43 @@
       <h2>Features</h2>
       <ul class="feature-list">
         <li>
-          <strong>Find and add books quickly</strong>
-          <span class="desc">Search Open Library, add a book by ISBN, or scan its barcode to bring it into your library.</span>
+          <strong>Goals</strong>
+          <span class="desc">Set a Lose, Gain, or Maintain goal — by target weight, fixed amount, or with a deadline.</span>
         </li>
         <li>
-          <strong>A home for your whole library</strong>
-          <span class="desc">Keep your Collection and Saved books organised with custom collections, tags, filters, and flexible views.</span>
+          <strong>Fast logging</strong>
+          <span class="desc">Tap the + button from anywhere to log your weight. Backdate entries, add a note, or temporarily switch units for a single log without changing your default.</span>
+        </li>
+        
+        <li>
+          <strong>BMI tracking</strong>
+          <span class="desc">Set your height once and WeightTracker automatically tracks your BMI alongside your weight, shown on the home screen, Watch app, and in reports.</span>
         </li>
         <li>
-          <strong>Log reading your way</strong>
-          <span class="desc">Record starts, progress, finishes, and books you set aside. Track pages, chapters, percentages, word counts, or audiobook listening time.</span>
+          <strong>Timeline</strong>
+          <span class="desc">Every entry in chronological order, so that you can easily see your weight change from day to day.</span>
         </li>
         <li>
-          <strong>Keep your next reads in order</strong>
-          <span class="desc">Build an Up Next queue from your Saved shelf and see what you want to read after your current book.</span>
+          <strong>Reports</strong>
+          <span class="desc">Monthly and custom-range summaries showing start weight, end weight, change, and consistency. Export any report as a PDF to save or share.</span>
         </li>
         <li>
-          <strong>A timeline of your reading</strong>
-          <span class="desc">Look back through your activity in a list, calendar, or Gantt-style reading timeline, including re-reads.</span>
+          <strong>Apple Health sync</strong>
+          <span class="desc">Every log writes to Apple Health as a Body Mass sample. Optionally read historical data from other apps to fill in your timeline from day one.</span>
         </li>
         <li>
-          <strong>Set a reading target</strong>
-          <span class="desc">Choose a yearly goal for books and audiobooks, then follow your progress from the app or a Home Screen widget.</span>
-        </li>
-        <li>
-          <strong>Reports and your reading history</strong>
-          <span class="desc">Review your reading over time, export your history as CSV or PDF, and import books from CSV.</span>
-        </li>
-        <li>
-          <strong>Keep your devices in sync</strong>
-          <span class="desc">iCloud sync keeps books, activity, tags, and reading targets up to date across your devices.</span>
+          <strong>Apple Watch app</strong>
+          <span class="desc">Log your weight from your wrist and see your current weight, a sparkline, BMI, active goal progress, and your most recent entries.</span>
         </li>
         <li>
           <strong>Home Screen widgets</strong>
-          <span class="desc">See the book you’re reading or track your yearly target at a glance with Home Screen and Lock Screen widgets.</span>
+          <span class="desc">Current weight, weight graph, trends summary, and a log shortcut — in small, medium, and large sizes, plus Lock Screen complications.</span>
         </li>
+        
+      
         <li>
-          <strong>Apple Shortcuts</strong>
-          <span class="desc">Add a book, log your reading, or open a section using Apple Shortcuts or Siri.</span>
+          <strong>CSV and PDF export</strong>
+          <span class="desc">Export your full log history at any time.</span>
         </li>
       </ul>
     </div>
@@ -264,19 +209,15 @@
 
   <section class="section">
     <div class="wrap">
-      <h2>BookTracker Pro</h2>
+      <h2>WeightTracker Pro</h2>
       <ul class="feature-list">
         <li>
-          <strong>Advanced reading statistics</strong>
-          <span class="desc">Unlock the full stats suite, with deeper breakdowns, reading patterns, trends, and insights beyond the free books-read chart.</span>
+          <strong>Trends screen</strong>
+          <span class="desc">Delve deeper into your data with an interactive weight chart, trend line, rate of change, monthly averages, a weight heatmap calendar, and day-of-week breakdown.</span>
         </li>
         <li>
-          <strong>Custom book covers</strong>
-          <span class="desc">Use your own image or cover URL to personalise a book. Standard edition cover art remains available in the free app.</span>
-        </li>
-        <li>
-          <strong>Activity and book symbol colours</strong>
-          <span class="desc">Choose custom colours for reading activity and book symbols throughout the app.</span>
+          <strong>Custom weight change colours</strong>
+          <span class="desc">Set your own colours for the weight change badge.</span>
         </li>
         <li>
           <strong>Tab bar customisation</strong>
@@ -284,17 +225,13 @@
         </li>
         <li>
           <strong>Custom app icons</strong>
-          <span class="desc">Choose from a range of alternative app icons to personalise BookTracker on your Home Screen.</span>
-        </li>
-        <li>
-          <strong>More review fonts</strong>
-          <span class="desc">Choose additional fonts to give your book reviews a more personal feel.</span>
+          <span class="desc">Choose from a range of alternative app icons to personalise WeightTracker on your Home Screen.</span>
         </li>
       </ul>
     </div>
   </section>
 
-   <section class="section">
+  <section class="section">
   <div class="wrap">
     <h2>Available Languages</h2>
 
@@ -322,46 +259,54 @@
     <div class="wrap">
       <h2>More from LifeTracker Studio</h2>
       <div class="other-apps">
+        
         <a href="vitamintracker.html" class="app-card" style="--accent: var(--vt); --tint: var(--vt-tint);">
           <img src="images/VTAppIcon.png" alt="VitaminTracker" class="app-icon">
           <h2>VitaminTracker</h2>
           <p class="tagline">Stay on top of your vitamins and nutrients.</p>
           <span class="cta">View app &rarr;</span>
         </a>
+        
         <a href="watertracker.html" class="app-card" style="--accent: var(--wt); --tint: var(--wt-tint);">
           <img src="images/WTAppIcon.png" alt="WaterTracker" class="app-icon">
           <h2>WaterTracker</h2>
           <p class="tagline">Track your daily water intake and stay hydrated.</p>
           <span class="cta">View app &rarr;</span>
         </a>
+        
         <a href="habittracker.html" class="app-card" style="--accent: var(--ht); --tint: var(--ht-tint);">
           <img src="images/HTAppIcon.png" alt="HabitTracker" class="app-icon">
           <h2>HabitTracker</h2>
           <p class="tagline">Build lasting habits and track your daily routines.</p>
           <span class="cta">View app &rarr;</span>
         </a>
-        <a href="weighttracker.html" class="app-card" style="--accent: var(--mt); --tint: var(--mt-tint);">
-          <img src="images/MTAppIcon.png" alt="WeightTracker" class="app-icon">
-          <h2>WeightTracker</h2>
-          <p class="tagline">Set goals and achieve your target weight.</p>
-          <span class="cta">View app &rarr;</span>
-        </a>
-        <a href="fitnesstracker.html" class="app-card" style="--accent: var(--ft); --tint: var(--ft-tint);">
+
+
+         <a href="fitnesstracker.html" class="app-card" style="--accent: var(--ft); --tint: var(--ft-tint);">
           <img src="images/FTAppIcon.png" alt="FitnessTracker" class="app-icon">
           <h2>FitnessTracker</h2>
           <p class="tagline">Schedule and record your workouts with ease.</p>
           <span class="cta">View app &rarr;</span>
         </a>
-        <a href="proteintracker.html" class="app-card" style="--accent: var(--st); --tint: var(--st-tint);">
+
+         <a href="proteintracker.html" class="app-card" style="--accent: var(--st); --tint: var(--st-tint);">
           <img src="images/STAppIcon.png" alt="ProteinTracker" class="app-icon">
           <h2>ProteinTracker</h2>
           <p class="tagline">Make hitting your protein targets a breeze.</p>
           <span class="cta">View app &rarr;</span>
         </a>
-        <a href="dreamtracker.html" class="app-card" style="--accent: var(--dt); --tint: var(--dt-tint);">
+
+         <a href="dreamtracker.html" class="app-card" style="--accent: var(--dt); --tint: var(--dt-tint);">
           <img src="images/DTAppIcon.png" alt="DreamTracker" class="app-icon">
           <h2>DreamTracker</h2>
           <p class="tagline">Remember and organise your dreams.</p>
+          <span class="cta">View app &rarr;</span>
+        </a>
+
+        <a href="booktracker.html" class="app-card" style="--accent: var(--bt); --tint: var(--bt-tint);">
+          <img src="images/BTAppIcon.png" alt="BookTracker" class="app-icon">
+          <h2>BookTracker</h2>
+          <p class="tagline">Your library. Your goals. Your next read.</p>
           <span class="cta">View app &rarr;</span>
         </a>
         <a href="NotchLauncher.html" class="app-card" style="--accent: var(--nl); --tint: var(--nl-tint);">
@@ -370,6 +315,7 @@
           <p class="tagline">Your favourite things, one hover away.</p>
           <span class="cta">View app &rarr;</span>
         </a>
+        
       </div>
     </div>
   </section>
@@ -378,12 +324,14 @@
 <footer class="site-footer">
   <div class="wrap">
     <span>&copy; 2026 Ethan Wilde</span>
+
     <div class="footer-links">
       <div class="social-links footer-socials" role="group" aria-label="LifeTracker Studio social media">
         <a href="https://www.facebook.com/lifetracker.studio" aria-label="LifeTracker Studio on Facebook" target="_blank" rel="noopener noreferrer"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><use href="#social-facebook"></use></svg></a>
         <a href="https://www.instagram.com/lifetracker.studio" aria-label="LifeTracker Studio on Instagram" target="_blank" rel="noopener noreferrer"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><use href="#social-instagram"></use></svg></a>
         <a href="https://www.tiktok.com/@lifetracker.studio" aria-label="LifeTracker Studio on TikTok" target="_blank" rel="noopener noreferrer"><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><use href="#social-tiktok"></use></svg></a>
       </div>
+
       <a href="index.html">Home</a>
       <a href="privacy.html">Privacy</a>
       <a href="contact.html">Contact</a>
@@ -396,25 +344,51 @@
 </div>
 
 <script>
-function toggleAppsMenu() {
+  function toggleAppsMenu() {
   const dropdown = document.getElementById('apps-dropdown');
   const isMobile = window.innerWidth <= 760;
-  if (isMobile) dropdown.classList.toggle('expanded');
-  else {
+  
+  if (isMobile) {
+    dropdown.classList.toggle('expanded');
+  } else {
     const isOpen = dropdown.classList.toggle('open');
     dropdown.querySelector('[aria-expanded]').setAttribute('aria-expanded', isOpen);
   }
 }
 
-document.addEventListener('click', function(e) {
-  const dropdown = document.getElementById('apps-dropdown');
-  if (!dropdown.contains(e.target)) {
-    dropdown.classList.remove('open');
-    dropdown.querySelector('[aria-expanded]').setAttribute('aria-expanded', 'false');
-  }
-});
+  document.addEventListener('click', function(e) {
+    const dropdown = document.getElementById('apps-dropdown');
+    if (!dropdown.contains(e.target)) {
+      dropdown.classList.remove('open');
+      dropdown.querySelector('[aria-expanded]').setAttribute('aria-expanded', 'false');
+    }
+  });
 
-function toggleTheme() {
+
+  function toggleTheme() {
+    const isDark = document.body.classList.toggle('dark');
+    localStorage.setItem('theme', isDark ? 'dark' : 'light');
+    updateThemeIcon(isDark);
+  }
+
+  function updateThemeIcon(isDark) {
+    const icon = document.getElementById('theme-icon');
+    if (isDark) {
+      icon.innerHTML = '<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>';
+    } else {
+      icon.innerHTML = '<circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>';
+    }
+  }
+
+  (function() {
+    const saved = localStorage.getItem('theme');
+    if (saved === 'dark') {
+      document.body.classList.add('dark');
+      updateThemeIcon(true);
+    }
+  })();
+
+  function toggleTheme() {
   const isDark = document.body.classList.toggle('dark');
   localStorage.setItem('theme', isDark ? 'dark' : 'light');
   updateThemeIcon(isDark);
@@ -422,141 +396,28 @@ function toggleTheme() {
 
 function updateThemeIcon(isDark) {
   const icon = document.getElementById('theme-icon');
-  if (isDark) icon.innerHTML = '<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>';
-  else icon.innerHTML = '<circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>';
+  if (isDark) {
+    icon.innerHTML = '<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>';
+  } else {
+    icon.innerHTML = '<circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>';
+  }
 }
 
+// Apply saved theme on load
 (function() {
-  if (localStorage.getItem('theme') === 'dark') {
+  const saved = localStorage.getItem('theme');
+  if (saved === 'dark') {
     document.body.classList.add('dark');
     updateThemeIcon(true);
   }
 })();
-
-function toggleMobileNav() { document.querySelector('nav.main-nav').classList.toggle('open'); }
-
-const screenshotPicker = document.querySelector('.screenshot-picker');
-const screenshotRow = document.querySelector('.screenshot-row');
-
-if (screenshotPicker && screenshotRow) {
-  const prefixes = {
-    ios: 'BT',
-    ipad: 'BTiPad',
-    mac: 'BTMac'
-  };
-
- function setScreenshotPlatform(platform) {
-  const screenshotCounts = { ios: 10, ipad: 10, mac: 9 };
-
-  screenshotPicker.querySelectorAll('button').forEach(button => {
-    button.setAttribute(
-      'aria-pressed',
-      String(button.dataset.platform === platform)
-    );
-  });
-
-  screenshotRow.dataset.platform = platform;
-
-  screenshotRow.querySelectorAll('.screenshot-card').forEach(card => {
-    const index = Number(card.dataset.screenshotIndex);
-    const image = card.querySelector('.screenshot');
-    const caption = card.dataset[`${platform}Caption`] || '';
-
-    card.hidden = index > screenshotCounts[platform];
-
-    if (card.hidden) return;
-
-    image.src = `images/${prefixes[platform]}${index}.jpeg`;
-    image.alt = caption;
-  });
+function toggleMobileNav() {
+  document.querySelector('nav.main-nav').classList.toggle('open');
 }
-
-  screenshotPicker.querySelectorAll('button').forEach(button => {
-    button.addEventListener('click', () => {
-      setScreenshotPlatform(button.dataset.platform);
-    });
-  });
-}
-
- const screenshotRows = document.querySelectorAll('.screenshot-row');
-const lightbox = document.getElementById('lightbox');
-const lightboxImage = document.getElementById('lightbox-img');
-
-let draggedRow = null;
-let dragStartX = 0;
-let dragStartScrollLeft = 0;
-let dragMoved = false;
-let suppressNextClick = false;
-
-screenshotRows.forEach(row => {
-  row.addEventListener('mousedown', event => {
-    if (event.button !== 0) return;
-
-    draggedRow = row;
-    dragStartX = event.clientX;
-    dragStartScrollLeft = row.scrollLeft;
-    dragMoved = false;
-    row.classList.add('is-dragging');
-  });
-
-  row.addEventListener('mousemove', event => {
-    if (draggedRow !== row) return;
-
-    const distance = event.clientX - dragStartX;
-    if (Math.abs(distance) > 4) dragMoved = true;
-
-    row.scrollLeft = dragStartScrollLeft - distance;
-  });
-
-  row.addEventListener('click', event => {
-    if (suppressNextClick) {
-      event.preventDefault();
-      event.stopPropagation();
-      suppressNextClick = false;
-      return;
-    }
-
-    const image = event.target.closest('img.screenshot');
-    if (!image || !lightbox || !lightboxImage) return;
-
-    lightboxImage.src = image.src;
-    lightboxImage.alt = image.alt;
-    lightbox.style.display = 'flex';
-  });
-
-  row.addEventListener('dragstart', event => {
-    event.preventDefault();
-  });
-});
-
-function stopScreenshotDrag() {
-  if (!draggedRow) return;
-
-  draggedRow.classList.remove('is-dragging');
-  draggedRow = null;
-
-  if (dragMoved) {
-    suppressNextClick = true;
-    setTimeout(() => {
-      suppressNextClick = false;
-    }, 0);
-  }
-}
-
-document.addEventListener('mouseup', stopScreenshotDrag);
-window.addEventListener('blur', stopScreenshotDrag);
-
-if (lightboxImage) {
-  lightboxImage.addEventListener('click', event => {
-    event.stopPropagation();
-  });
-}
-  
 </script>
-
-<script src="apps-menu.js"></script>
+<script src="screenshot-picker.js"></script>
+  <script src="apps-menu.js"></script>
 
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "4a358df7d3a24d5bb9c0bc8a1a16b9c5"}'></script><!-- End Cloudflare Web Analytics -->
-  
 </body>
 </html>
