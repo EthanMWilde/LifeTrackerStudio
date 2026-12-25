@@ -1,4 +1,4 @@
-// Shared by every page: the Apps menu, and the arrows on the sliding rows.
+// Shared by every page: the menus in the top bar, and the arrows on the sliding rows.
 
 // Opens and closes the categories inside the Apps dropdown.
 (function () {
@@ -55,6 +55,35 @@
     }
   });
 })();
+
+// Opens and closes the simpler dropdowns: Games and Privacy.
+['games-dropdown', 'privacy-dropdown'].forEach(id => {
+  const menu = document.getElementById(id);
+  if (!menu) return;
+
+  const toggle = menu.querySelector('.nav-dropdown-toggle');
+  const isOpen = () => toggle.getAttribute('aria-expanded') === 'true';
+
+  function show(open) {
+    const isMobile = window.innerWidth <= 760;
+    menu.classList.toggle('open', open && !isMobile);
+    menu.classList.toggle('expanded', open && isMobile);
+    toggle.setAttribute('aria-expanded', String(open));
+  }
+
+  toggle.addEventListener('click', () => show(!isOpen()));
+
+  // Opening another menu, or clicking anywhere else, closes this one.
+  document.addEventListener('click', event => {
+    if (!menu.contains(event.target)) show(false);
+  });
+
+  document.addEventListener('keydown', event => {
+    if (event.key !== 'Escape' || !isOpen()) return;
+    show(false);
+    toggle.focus();
+  });
+});
 
 // Adds previous and next arrows to a sideways-scrolling row, beside its heading.
 function addSliderArrows(slider) {
