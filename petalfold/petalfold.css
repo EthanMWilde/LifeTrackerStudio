@@ -112,7 +112,7 @@ figcaption strong { display: block; font-size: 25px; font-weight: 900; line-heig
 /* ---------- Levels ---------- */
 .levels { background: var(--stars), linear-gradient(var(--skyTop), var(--skyBottom)); padding: clamp(56px, 7vw, 100px) 0; }
 .levels-grid { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(30px, 6vw, 80px); align-items: center; }
-.big { font-weight: 900; font-size: clamp(110px, 17vw, 208px); line-height: .84; letter-spacing: -.05em; color: var(--gold); -webkit-text-stroke: 3px var(--goldDark); paint-order: stroke fill; text-shadow: 0 7px 0 var(--goldDark); margin-bottom: 22px; }
+.big { font-weight: 900; font-size: clamp(84px, 14vw, 172px); line-height: .84; letter-spacing: -.05em; color: var(--gold); -webkit-text-stroke: 3px var(--goldDark); paint-order: stroke fill; text-shadow: 0 7px 0 var(--goldDark); margin-bottom: 22px; }
 .facts { list-style: none; padding: 4px 24px; margin-top: 30px; background: var(--paper); color: var(--line); border: 2.5px solid var(--mid); border-radius: 24px; box-shadow: 0 6px 0 var(--mid); }
 .facts li { padding: 15px 0; border-bottom: 2px solid var(--light); line-height: 1.4; } .facts li:last-child { border: 0; }
 .facts b { font-weight: 900; }
@@ -124,6 +124,13 @@ footer .icon { border-radius: 30px; box-shadow: 0 8px 0 #0000003d; transform: ro
 footer h2 { margin: 28px 0 26px; }
 footer .btn { font-size: 21px; padding: 18px 30px; }
 footer .small { margin: 26px auto 0; max-width: 36em; }
+footer h3 { margin: 52px 0 18px; font-size: 22px; font-weight: 900; }
+.social { display: flex; justify-content: center; gap: clamp(14px, 4vw, 26px); font-size: 15px; font-weight: 800; }
+.social a { display: grid; justify-items: center; gap: 12px; width: 84px; color: inherit; text-decoration: none; }
+.social svg { width: 68px; height: 68px; padding: 17px; border-radius: 20px; fill: var(--line); border: 2px solid var(--mid); box-shadow: 0 5px 0 var(--mid);
+  background: linear-gradient(225deg, transparent 13px, var(--light) 13px 14px, var(--paper) 14px); background-color: var(--light); transition: transform .1s, box-shadow .1s; }
+.social a:nth-child(odd) svg { transform: rotate(-4deg); } .social a:nth-child(even) svg { transform: rotate(3deg); }
+.social a:hover svg { transform: translateY(-3px); } .social a:active svg { transform: translateY(4px); box-shadow: 0 1px 0 var(--mid); }
 footer nav { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 26px; margin-top: 44px; font-size: 16px; }
 footer nav a { padding: 8px 0; } footer nav + .small { margin-top: 10px; }
 
@@ -133,11 +140,12 @@ footer nav a { padding: 8px 0; } footer nav + .small { margin-top: 10px; }
   .desk { padding: 22px; } .table { height: 290px; }
   .packs { grid-template-columns: 1fr; } .swatches { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px 10px; } .swatches button { font-size: 14px; }
   .papers-grid > .phone { width: min(290px, 76%); margin: 0 auto; order: 2; }
-  .levels-grid > div:first-child { text-align: center; } .facts { text-align: left; }
+  .levels-grid > div:first-child { text-align: center; } .big { font-size: clamp(80px, 26vw, 172px); } .facts { text-align: left; }
 }
 @media (max-width: 600px) {
   .steps { grid-template-columns: 1fr; gap: 52px; margin-top: 34px; } .steps .phone { width: min(260px, 72%); margin: 0 auto; } .steps figure:nth-child(2) { margin-top: 0; }
   .bar { flex-direction: column; text-align: center; }
   .pack { grid-template-columns: repeat(5, 1fr); } .pair { gap: 14px; }
 }
+@media (max-width: 350px) { .intro .btn, footer .btn { font-size: 17px; padding: 16px 18px; } }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } .finger { opacity: 1; } }
