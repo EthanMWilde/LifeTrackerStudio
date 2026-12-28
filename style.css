@@ -26,11 +26,17 @@
   --dt: #7C4DD6;
   --dt-tint: #EFE9FB;
 
+  --yt: #C48279;
+  --yt-tint: #FAECE8;
+
   --bt: #98704E;
   --bt-tint: #F2E7D7;
 
   --nl: #4B3DF0;
   --nl-tint: #EAE8FF;
+
+  --pf: #6B4FAB;
+  --pf-tint: #EFE8FC;
 
   --maxw: 880px;
 }
@@ -848,6 +854,7 @@ body.dark {
   --line: #2C2C2C;
   --card-bg: #1E1E1E;
   --nl: #9A92FF;
+  --pf: #A992E3;
 }
 
 
