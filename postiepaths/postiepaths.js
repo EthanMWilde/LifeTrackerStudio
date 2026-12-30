@@ -16,7 +16,7 @@ const TOWNS = {
   suburbia: ['Suburbia','16807A 0B514D 8CCFC6 C4E8E2 E6F6F3 123F3D A8E3E6 FFF3DC 0B514D B7E08A A3D275 B58A60 D9D6D2 FBF8F1 FFFFFF'],
   market: ['Market Town','B23A48 741F2B E6A3A8 F6D2D3 FDEEEE 4F1A22 FFE0A6 FFF6E3 741F2B B9D98F A7CB7A A9744A EFD9C0 C69C78 D3AE8C'],
   canal: ['Canal Town','1F7FA6 0F4F6B 8CCBE2 C6E7F2 E8F6FB 123F55 8ED6F0 FFE9C9 0F4F6B F0DFB8 E7D2A3 B98A5E FFF8EA CDAE83 DCC59F'],
-  medieval: ['Medieval Town','5B4A8A 372B59 B3A6D6 DAD3EE F1EEF9 2E2449 C9C3EC FBEBD8 372B59 9CC67E 8ABA6C 8E6B4B D8D2C6 9C9488 B9B1A3'],
+  medieval: ['Medieval Town','5B4A8A 372B59 B3A6D6 DAD3EE F1EEF9 2E2449 C9C3EC FBEBD8 372B59 9CC67E 8ABA6C 8E6B4B D0A875 A47C50 B58A58'],
   industrial: ['Industrial District','9C5B1E 633609 DDB482 F1DBBD FBF2E5 46290D D5DCE4 FBE8CF 46290D C9CDB4 BABFA2 8A7461 8B8F98 E6E1D6 FFD766'],
   snowy: ['Snowy Village','2E77AE 184A70 9CCBE8 CFE6F5 EDF6FC 173D5C B4CFEF FBEAF0 184A70 F1F7FC DDEAF5 9FB4C8 AFC4DA FAFCFF FFFFFF'],
   future: ['Futuristic City','6A3FC2 40217F BBA3EC DFD3F8 F4EFFD 33196B B9A7F5 D5F7F6 33196B CFE9E8 BCDEDF 7C77B0 474B78 EDF1FF 7CF0E6'],
@@ -255,6 +255,7 @@ function wear(id) {
   const [name, colours] = TOWNS[id], root = document.documentElement.style, list = colours.split(' ');
   town = id;
   list.forEach((c, i) => root.setProperty('--' + KEYS[i], '#' + c));
+  if (id === 'medieval') root.setProperty('--mark', 'transparent'); // a dirt road has no painted line
   root.setProperty('--clouds', sky(id === 'moon' || id === 'spooky'));
   document.querySelector('meta[name=theme-color]').content = '#' + list[6];
   $('ground').src = `images/town-${id}.webp`; // the three levels side by side
