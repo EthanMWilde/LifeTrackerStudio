@@ -27,9 +27,9 @@ const TOWNS = {
   alpine: ['Mountain Railway','2F6F5E 17463A 97C9BA CBE6DD EAF6F2 143A30 9CCDF0 F2F7EE 17463A 9FD08A 8CC077 7F7468 B9A58E 6F5B49 8A7460'],
   moon: ['Moon Colony','4E4A9E 2B2866 A9A6DE D5D3F2 EFEEFB 25234F 1D1B45 5A4C93 F3EEFF C9CBDB B8BACF 7B7D99 EDEEF6 8F92AE B4B7CF'],
 };
-// The path's level that brings each of them. The first two are there from the start.
-const CREW = [['From the start',['girl','Postie Poppy'],['boy','Postie Pip']],['Level 250',['girlbike',"Poppy's Bicycle"],['boybike',"Pip's Bicycle"]],['Level 500',['girlmoped',"Poppy's Moped"],['boymoped',"Pip's Moped"]],
-  ['Level 750',['van','Post Van']],['Level 1000',['robot','Robot Postie']],['Level 1250',['pup','Postie Pup']],['Level 1500',['girlspace','Space Poppy'],['boyspace','Space Pip']]];
+// The path's level that brings each of them. The first two are there from the start, and the dog comes with the Style Pack.
+const CREW = [['From the start',['girl','Postie Poppy'],['boy','Postie Pip']],['Style Pack',['pup','Postie Pup']],['Level 250',['girlbike',"Poppy's Bicycle"],['boybike',"Pip's Bicycle"]],['Level 500',['girlmoped',"Poppy's Moped"],['boymoped',"Pip's Moped"]],
+  ['Level 750',['van','Post Van']],['Level 1000',['robot','Robot Postie']],['Level 1250',['snail','Postie Snail']],['Level 1500',['girlspace','Space Poppy'],['boyspace','Space Pip']]];
 
 function sky(dark) {
   const cloud = (x, y, k) => `<g transform='translate(${x} ${y}) scale(${k})'><ellipse cx='0' cy='0' rx='46' ry='17'/><circle cx='-14' cy='-12' r='18'/><circle cx='13' cy='-17' r='22'/></g>`;

@@ -99,9 +99,9 @@ figcaption strong { display: block; font-size: 25px; font-weight: 900; line-heig
 
 /* ---------- Posties ---------- */
 .street { background: var(--paper); color: var(--line); padding: clamp(52px, 7vw, 92px) 0; text-align: center; overflow: clip; }
-.crew { display: flex; flex-wrap: wrap; justify-content: center; margin: 34px 0 0; row-gap: 26px; }
+.crew { display: flex; flex-wrap: wrap; justify-content: center; max-width: 860px; margin: 34px auto 0; row-gap: 26px; }
 /* Everybody stands on the same street, which runs from edge to edge in every row. */
-.stop { position: relative; flex: none; justify-content: center; min-width: 126px; padding: 0 clamp(4px, .9vw, 16px) 66px; display: flex; align-items: end; }
+.stop { position: relative; flex: none; justify-content: center; min-width: 126px; padding: 0 clamp(4px, .7vw, 12px) 66px; display: flex; align-items: end; }
 .stop::before { content: ""; position: absolute; z-index: 0; inset: auto -100vw 50px; height: 60px; border-block: 6px solid var(--kerb); box-shadow: 0 -3px 0 var(--outline), 0 3px 0 var(--outline); background: repeating-linear-gradient(90deg, var(--mark) 0 16px, transparent 16px 32px) 0 50% / 100% 4px no-repeat var(--road); }
 .stop img { position: relative; z-index: 1; width: 134px; height: auto; margin: 0 -20px; }
 .stop b { position: absolute; z-index: 1; left: 50%; bottom: 0; transform: translateX(-50%); white-space: nowrap; font-size: 16px; font-weight: 900; line-height: 1; padding: 9px 14px; border-radius: 13px; background: var(--main); color: #fff; box-shadow: 0 4px 0 var(--mainDark); }
