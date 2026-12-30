@@ -40,6 +40,8 @@
 
   --pf: #6B4FAB;
   --pf-tint: #EFE8FC;
+  --pp: #2C6EB8;
+  --pp-tint: #E7F2FC;
 
   --maxw: 880px;
 }
@@ -859,6 +861,7 @@ body.dark {
   --tt: #5CC46F;
   --nl: #9A92FF;
   --pf: #A992E3;
+  --pp: #86B7E4;
 }
 
 
