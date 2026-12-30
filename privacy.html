@@ -68,6 +68,8 @@
                 <img src="images/YTAppIcon.png" alt="">DayTracker</a>
               <a href="booktracker.html" style="--accent: var(--bt); --tint: var(--bt-tint);">
                 <img src="images/BTAppIcon.png" alt="">BookTracker</a>
+              <a href="traveltracker.html" style="--accent: var(--tt); --tint: var(--tt-tint);">
+                <img src="images/TTAppIcon.png" alt="">TravelTracker</a>
             </div>
           </div>
           <div class="nav-group">
@@ -135,7 +137,7 @@
   <section class="page-header">
     <div class="wrap">
       <h1>Privacy Policy</h1>
-      <p>Last updated December 28, 2026 · Applies to VitaminTracker, WaterTracker, HabitTracker, WeightTracker, FitnessTracker, ProteinTracker, DreamTracker, DayTracker, BookTracker, and NotchLauncher</p>
+      <p>Last updated December 30, 2026 · Applies to all LifeTracker Studio apps listed below</p>
     </div>
   </section>
 
@@ -143,22 +145,32 @@
     <div class="prose">
 
       <h2>Introduction</h2>
-<p>This Privacy Policy describes how VitaminTracker, WaterTracker, HabitTracker, WeightTracker, FitnessTracker, ProteinTracker, DreamTracker, DayTracker, BookTracker, and/or NotchLauncher ("the App") handles information. The App is built to work entirely on-device — there is no private server owned by LifeTracker Studio or any other group, and no personal data is collected, sold, or shared with anyone, unless desired by the user (iCloud Sync/Storage).</p>
+<p>This Privacy Policy applies to these LifeTracker Studio apps: VitaminTracker, WaterTracker, HabitTracker, WeightTracker, FitnessTracker, ProteinTracker, DreamTracker, DayTracker, BookTracker, TravelTracker, and NotchLauncher. In this policy, "the App" means any one of them. Where an app is mentioned by name, that part applies only to that app.</p>
+<p>The App is built to work on-device. LifeTracker Studio has no servers that receive your data, and no personal data is collected or sold. Data only leaves the device if you turn on iCloud sync, export it, or use one of the features listed under Features That Use the Internet below.</p>
+<p>Petal Fold has its own <a href="petalfold/privacy.html">privacy policy</a>.</p>
 
       <h2>Summary</h2>
 <ul>
-  <li>All data (water intake, vitamin logs, nutrient logs, presets, weight logs, goals, targets, reports, settings, workouts, dreams, journal entries, etc.) is stored locally on-device. It is never transmitted anywhere or seen by anyone outside the App, unless the user decides to sync any appropriate data with iCloud (optional), or uses one of the app-specific features listed below.</li>
+  <li>Everything you enter in the App is stored on your device. LifeTracker Studio cannot see it.</li>
   <li>No analytics, advertising, or tracking SDKs are used.</li>
   <li>No account, sign-in, or email address is required to use the App.</li>
-  <li>Apple Health integration is optional, controlled entirely by the user, and data only moves between the App and Apple Health on-device.</li>
-  <li>iCloud integration is optional, controlled entirely by the user.</li>
-  <li>NotchLauncher only: when used with Spotify, it downloads the current track's cover art from the internet. No other app does this.</li>
-  <li>DayTracker only: if a map is opened, a place is searched for, or the current location is added to an entry, Apple Maps provides the map, the search results, or the address. Adding a place is optional.</li>
+  <li>Apple Health, iCloud sync, location, and notifications are all optional, and controlled entirely by the user.</li>
+  <li>A few features need the internet, such as maps, weather, book searches, and exchange rates. Each one is listed below, with what it sends.</li>
 </ul>
 
 <h2>Information Collected</h2>
-<p>No information is collected. The App has no servers, and does not transmit any data, device identifiers, or usage information anywhere. There are two exceptions. NotchLauncher, when it is used with Spotify, downloads the current track's cover art from the internet, as described under Third-Party Services below. DayTracker uses Apple Maps for its optional place features, as described under Location and Photos in DayTracker below.</p>
-<p>All data created in the App — water/vitamin/nutrient/protein log entries, vitamins/presets, habits, weight entries, weight goals, daily targets, target history, report data, workouts, dreams, journal entries, photos, places, feelings, etc. — is stored locally using Apple's on-device storage mechanisms (including shared App Group storage used to power widgets and the Apple Watch app, described below). iCloud storage/use to sync between devices is entirely optional for the relevant apps.</p>
+<p>LifeTracker Studio does not collect any information. All data created in the App is stored locally using Apple's on-device storage mechanisms (including shared App Group storage used to power widgets and the Apple Watch app, described below). iCloud sync between devices is optional, in the apps that offer it.</p>
+
+<h2>Features That Use the Internet</h2>
+<p>These features send only what is needed to work. Nothing is sent to LifeTracker Studio. As with any internet request, the service that answers can see the device's IP address, and handles the request under its own privacy policy.</p>
+<ul>
+  <li><strong>TravelTracker:</strong> The current location is sent to Apple to find the name of the country and region. The currency converter on a country's page gets exchange rates from Frankfurter (frankfurter.dev), which is sent only the two currency codes, never the amount, your location, or your travels.</li>
+  <li><strong>DayTracker:</strong> Apple Maps provides maps, place searches, and the address of the current location. The search text, the area of the map being viewed, or the current location is sent to Apple.</li>
+  <li><strong>FitnessTracker:</strong> For walks and runs, the location is sent to Apple to show the map, name the session, and add the weather.</li>
+  <li><strong>BookTracker:</strong> Book searches send the search text or ISBN to Open Library, or to the national and library catalogues chosen in Book Sources. Book covers and author photos are downloaded from Open Library, or from an image address you enter.</li>
+  <li><strong>VitaminTracker:</strong> Scanning a product's barcode sends the barcode number to Open Food Facts to look up the product.</li>
+  <li><strong>NotchLauncher:</strong> When used with Spotify, it downloads the current track's cover art, using the address Spotify provides.</li>
+</ul>
 
 <h2>Apple Health</h2>
 <p>The App can optionally integrate with Apple Health:</p>
@@ -170,11 +182,23 @@
 <p>Both permissions are off by default until granted, can be turned off at any time in Settings or in iPhone Settings → Privacy &amp; Security → Health, and all HealthKit data stays on-device — the App never uploads it anywhere. HealthKit data is not used for advertising or any purpose other than displaying it back within the App.</p>
 
       <h2>iCloud</h2>
-<p>The App can optionally integrate with iCloud:</p>
+<p>BookTracker, DayTracker, DreamTracker, and TravelTracker can optionally sync with iCloud:</p>
 <ul>
-  <li>If the relevant "iCloud Sync" or equivalent setting is enabled, each entry logged in the App is saved to iCloud. Deleting an entry also removes the corresponding data from iCloud.</li>
+  <li>If iCloud sync is enabled, the entries logged in the App are saved to the user's own private iCloud storage. Deleting an entry also removes the corresponding data from iCloud.</li>
+  <li><strong>TravelTracker:</strong> The countries and regions you have marked, their dates, your custom lists, and your pinned items are synced. Each device keeps its own copy in iCloud, saved with the device's name, so something you delete leaves another device's copy when that device next syncs. "Remove This Device from iCloud" deletes that device's copy.</li>
 </ul>
-<p>This permission is off by default, can be turned off at any time in Settings. iCloud data is not used for advertising or any purpose other than displaying it back within the App.</p>
+<p>iCloud sync is off by default, and can be turned off at any time in Settings. iCloud data is not used for advertising or any purpose other than displaying it back within the App.</p>
+
+<h2>Location in TravelTracker</h2>
+<p>Location is optional. Without it, any country or region can still be added by searching for it.</p>
+<ul>
+  <li><strong>When it is used:</strong> If access is allowed, TravelTracker checks the location while the app is open, to show the current country and region and so that it can be logged with one tap, and to find you on the map or globe. If the Current Location widget is added and allowed to use location, it also checks the location when the widget refreshes. TravelTracker does not otherwise use location in the background.</li>
+  <li><strong>What is saved:</strong> TravelTracker does not keep a history of where the device has been. A country or region is only added to your travels when you mark it, and exact coordinates are not saved with it.</li>
+  <li><strong>Turning it off:</strong> Location can be turned off at any time under Map &amp; Location in TravelTracker's settings, or in the device's Settings.</li>
+</ul>
+
+<h2>Location in FitnessTracker</h2>
+<p>If access is allowed, FitnessTracker uses location to record the route, distance, and pace of a walk or run, including in the background while that walk or run is in progress. Routes are stored on-device, and in Apple Health if that is enabled.</p>
 
 <h2>Location and Photos in DayTracker</h2>
 <p>DayTracker entries can include a place and photos. Both are optional:</p>
@@ -195,25 +219,25 @@
 <p>For users who also have HabitTracker installed, any other App can share information about whether the daily hydration target has been hit, or scheduled vitamin doses have been logged, so HabitTracker can automatically mark a connected habit as complete. This works the same way as the Apple Health integration described above: data is exchanged on-device, through a shared App Group container, and never passes through any server or third party. This integration is optional and only relevant when both relevant apps are installed.</p>
 
 <h2>Data Export and Import</h2>
-<p>The App allows logs, presets, and PDF reports to be exported as files (e.g., CSV, PDF, JSON) for backup or transfer between devices. Files exported from DayTracker can include the places, map coordinates, and photos saved with entries. These exports are created and shared entirely under the user's control using the standard iOS share sheet — for example, by AirDrop, Files, email, or any destination chosen. Exported files are not accessible to anyone else unless sent by the user.</p>
+<p>The App allows logs, presets, and PDF reports to be exported as files (e.g., CSV, PDF, JSON) for backup or transfer between devices. Files exported from DayTracker can include the places, map coordinates, and photos saved with entries. Files exported from TravelTracker can include the countries and regions you have marked, and their dates. These exports are created and shared entirely under the user's control using the standard iOS share sheet — for example, by AirDrop, Files, email, or any destination chosen. Exported files are not accessible to anyone else unless sent by the user.</p>
 
 <h2>Data Deletion</h2>
-<p>Data can be deleted at any time from Settings → Delete Data, including any logs, presets/vitamins/habits, target history, dreams, journal entries, or everything at once. Because all data lives only on-device, deleting it in the App permanently removes it, with no copy retained anywhere, unless a back-up has been stored elsewhere by the user (in the form of an exported file).</p>
+<p>Data can be deleted at any time from Settings → Delete Data, either by type or everything at once. LifeTracker Studio keeps no copy, so deleting data in the App permanently removes it, unless the user has exported a file or has a copy in iCloud.</p>
 <p>In DayTracker, "Delete Everything" removes all entries, tags, folders, saved locations, and custom feelings, along with the places, feelings, and photos attached to those entries.</p>
+<p>In TravelTracker, "Reset App to Default" removes all visits, custom lists, achievements, and pinned items.</p>
 
 <h2>Children's Privacy</h2>
 <p>The App does not knowingly collect information from anyone, including children, because no information is collected from any user. The App is not directed at children. Please follow your relevant region's age restrictions/guidelines when using the App, and ensure parental discretion and guidance is used if required.</p>
 
 <h2>Third-Party Services</h2>
-<p>The App does not integrate any third-party analytics, advertising, or tracking services. The only frameworks used for data sharing are Apple's own HealthKit, WidgetKit, CloudKit, WatchConnectivity, and (in DayTracker) MapKit and Core Location, along with the on-device App Group sharing used for the HabitTracker integration described above. Apart from optional iCloud sync and the Apple Maps features in DayTracker, these operate entirely on-device.</p>
-<p>When NotchLauncher is used with Spotify, it downloads the current track's cover art from the internet, using the address Spotify provides. As with any internet request, the server hosting the image can see the device's IP address. LifeTracker Studio does not receive or store any of this information.</p>
-      
+<p>The App does not integrate any third-party analytics, advertising, or tracking services. The only outside services it uses are the ones listed under Features That Use the Internet above. Apple Health, widgets, Apple Watch, and the HabitTracker integration all share data on-device.</p>
+
 <h2>Changes to This Policy</h2>
 <p>If this Privacy Policy changes, the "Last updated" date above will be revised. Since the App does not collect contact information, periodic review of this page is encouraged.</p>
 
 <h2>Contact</h2>
 <p>Questions about this privacy policy can be sent to: <a href="mailto:Support@LifeTracker.Studio">Support@LifeTracker.Studio</a></p>
-<p>This policy applies only to VitaminTracker, WaterTracker, HabitTracker, WeightTracker, FitnessTracker, ProteinTracker, DreamTracker, DayTracker, BookTracker, and NotchLauncher, and does not cover any other apps or services.</p>
+<p>This policy applies only to the apps listed in the introduction, and does not cover any other apps or services.</p>
 
     </div>
   </section>

@@ -32,6 +32,9 @@
   --bt: #98704E;
   --bt-tint: #F2E7D7;
 
+  --tt: #195722;
+  --tt-tint: #E0F2E3;
+
   --nl: #4B3DF0;
   --nl-tint: #EAE8FF;
 
@@ -853,6 +856,7 @@ body.dark {
   --ink-soft: #8A8D87;
   --line: #2C2C2C;
   --card-bg: #1E1E1E;
+  --tt: #5CC46F;
   --nl: #9A92FF;
   --pf: #A992E3;
 }
